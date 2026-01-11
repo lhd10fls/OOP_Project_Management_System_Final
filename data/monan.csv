@@ -1,0 +1,17 @@
+id,name,category,price,status
+M01,Phở bò,Món chính,45000.0,AVAILABLE
+M02,Phở gà,Món chính,40000.0,AVAILABLE
+M03,Bún bò Huế,Món chính,50000.0,AVAILABLE
+M04,Cơm rang,Món chính,35000.0,AVAILABLE
+M05,Nem rán,Khai vị,30000.0,AVAILABLE
+M06,Gỏi cuốn,Khai vị,25000.0,AVAILABLE
+M07,Khoai chiên,Khai vị,20000.0,AVAILABLE
+M08,Trà đá,Đồ uống,5000.0,AVAILABLE
+M09,Trà chanh,Đồ uống,15000.0,AVAILABLE
+M10,Nước ngọt,Đồ uống,15000.0,AVAILABLE
+M11,Bia,Đồ uống,25000.0,AVAILABLE
+M12,Cà phê đen,Đồ uống,20000.0,AVAILABLE
+M13,Cà phê sữa,Đồ uống,25000.0,AVAILABLE
+M14,Chè,Tráng miệng,20000.0,AVAILABLE
+M15,Hoa quả,Tráng miệng,30000.0,OUT_OF_STOCK
+M30,Cơm trộn,Món chính,50000.0,AVAILABLE
