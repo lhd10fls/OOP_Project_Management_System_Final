@@ -31,7 +31,7 @@ public class StatisticFrame extends JFrame {
     // ===== UI =====
     private void initUI() {
         setTitle("📊 Thống kê doanh thu theo ngày");
-        setSize(450, 380); // Tăng chiều cao một chút
+        setSize(450, 380);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 

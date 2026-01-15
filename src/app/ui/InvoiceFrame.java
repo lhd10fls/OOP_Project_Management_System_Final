@@ -223,7 +223,6 @@ public class InvoiceFrame extends JFrame {
         buttonPanel.add(btnClearFilter);
 
         filterPanel.add(buttonPanel, gbc);
-
         return filterPanel;
     }
 

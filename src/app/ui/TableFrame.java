@@ -147,7 +147,6 @@ public class TableFrame extends JFrame {
                             c.setForeground(Color.BLACK);
                     }
                 }
-
                 return c;
             }
         };

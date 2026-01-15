@@ -11,7 +11,6 @@ import java.awt.event.KeyEvent;
 
 public class LoginFrame extends JFrame {
 
-    // Colors
     private final Color PRIMARY_COLOR = new Color(52, 152, 219);
     private final Color SECONDARY_COLOR = new Color(41, 128, 185);
     private final Color BACKGROUND_COLOR = new Color(240, 248, 255);

@@ -278,7 +278,6 @@ public class DishFrame extends JFrame {
                 button.setBackground(bgColor);
             }
         });
-
         return button;
     }
 

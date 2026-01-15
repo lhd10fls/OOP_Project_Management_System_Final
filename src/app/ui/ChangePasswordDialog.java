@@ -60,7 +60,7 @@ public class ChangePasswordDialog extends JDialog {
 
         // Xác nhận mật khẩu
         gbc.gridy = 4;
-        JLabel lblConfirm = createStyledLabel("✓ Xác nhận mật khẩu:");
+        JLabel lblConfirm = createStyledLabel("Xác nhận mật khẩu:");
         center.add(lblConfirm, gbc);
 
         gbc.gridy = 5;

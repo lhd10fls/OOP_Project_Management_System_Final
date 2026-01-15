@@ -150,7 +150,6 @@ public class StaffFrame extends JFrame {
                         JOptionPane.INFORMATION_MESSAGE);
             }
         });
-
         return searchPanel;
     }
 

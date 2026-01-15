@@ -116,7 +116,7 @@ public class InvoiceDetailFrame extends JFrame {
         formPanel.setBorder(BorderFactory.createCompoundBorder(
                 new TitledBorder(
                         new LineBorder(new Color(200, 200, 200), 1),
-                        "➕ Thêm/Sửa món ăn",
+                        "Thêm/Sửa món ăn",
                         TitledBorder.LEFT,
                         TitledBorder.TOP,
                         HEADER_FONT,
