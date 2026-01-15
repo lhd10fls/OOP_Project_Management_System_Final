@@ -32,7 +32,9 @@ public class StaffManager {
         CsvUtil.writeAll(DataPaths.STAFF_CSV, HEADER, rows);
     }
 
-    public List<Staff> getAll() { return Collections.unmodifiableList(staffList); }
+    public List<Staff> getAll() {
+        return Collections.unmodifiableList(staffList);
+    }
 
     public boolean existsId(String id) {
         return staffList.stream().anyMatch(s -> s.getId().equalsIgnoreCase(id));

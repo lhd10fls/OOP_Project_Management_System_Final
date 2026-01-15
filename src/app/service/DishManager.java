@@ -81,10 +81,6 @@ public class DishManager {
         return dishes.stream().filter(d -> d.getCategory().toLowerCase().contains(c)).collect(Collectors.toList());
     }
 
-    public List<Dish> filterByPrice(double min, double max) {
-        return dishes.stream().filter(d -> d.getPrice() >= min && d.getPrice() <= max).collect(Collectors.toList());
-    }
-
     public List<Dish> sortByNameAsc() {
         return dishes.stream().sorted(Comparator.comparing(Dish::getName)).collect(Collectors.toList());
     }

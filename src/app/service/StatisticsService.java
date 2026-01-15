@@ -18,7 +18,6 @@ public class StatisticsService {
     public DailyStatistic statisticByDate(LocalDate date) {
 
         List<Invoice> invoices = invoiceManager.getAll();
-
         int total = 0;
         int paid = 0;
         int cancelled = 0;

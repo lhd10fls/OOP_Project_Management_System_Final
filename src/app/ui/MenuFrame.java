@@ -120,7 +120,8 @@ public class MenuFrame extends JFrame {
         gbc.weighty = 1.0;
 
         // Row 1
-        gbc.gridx = 0; gbc.gridy = 0;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
         JButton btnDish = createMenuCard("", "QUẢN LÝ MÓN ĂN",
                 "", CARD_COLOR_1);
         mainPanel.add(btnDish, gbc);
@@ -136,7 +137,8 @@ public class MenuFrame extends JFrame {
         mainPanel.add(btnInvoice, gbc);
 
         // Row 2
-        gbc.gridx = 0; gbc.gridy = 1;
+        gbc.gridx = 0;
+        gbc.gridy = 1;
         JButton btnStaff = createMenuCard("", "QUẢN LÝ NHÂN VIÊN",
                 "", CARD_COLOR_4);
         mainPanel.add(btnStaff, gbc);
@@ -417,9 +419,12 @@ public class MenuFrame extends JFrame {
 
     private String getRoleDisplay(Role role) {
         switch (role) {
-            case ADMIN: return "Quản trị viên";
-            case STAFF: return "Nhân viên";
-            default: return "Khách";
+            case ADMIN:
+                return "Quản trị viên";
+            case STAFF:
+                return "Nhân viên";
+            default:
+                return "Khách";
         }
     }
 

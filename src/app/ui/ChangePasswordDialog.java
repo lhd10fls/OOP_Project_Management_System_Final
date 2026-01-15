@@ -11,7 +11,7 @@ public class ChangePasswordDialog extends JDialog {
     public ChangePasswordDialog(JFrame parent,
                                 AuthService authService,
                                 User currentUser) {
-        super(parent, "🔐 Đổi Mật Khẩu", true);
+        super(parent, "Đổi Mật Khẩu", true);
 
         setSize(600, 500);
         setLocationRelativeTo(parent);
@@ -44,7 +44,7 @@ public class ChangePasswordDialog extends JDialog {
         // Mật khẩu cũ
         gbc.gridx = 0;
         gbc.gridy = 0;
-        JLabel lblOld = createStyledLabel("🔑 Mật khẩu cũ:");
+        JLabel lblOld = createStyledLabel("Mật khẩu cũ:");
         center.add(lblOld, gbc);
 
         gbc.gridy = 1;
@@ -52,7 +52,7 @@ public class ChangePasswordDialog extends JDialog {
 
         // Mật khẩu mới
         gbc.gridy = 2;
-        JLabel lblNew = createStyledLabel("🆕 Mật khẩu mới:");
+        JLabel lblNew = createStyledLabel("Mật khẩu mới:");
         center.add(lblNew, gbc);
 
         gbc.gridy = 3;

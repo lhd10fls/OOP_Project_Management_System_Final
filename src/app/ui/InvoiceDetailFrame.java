@@ -94,7 +94,7 @@ public class InvoiceDetailFrame extends JFrame {
         headerPanel.setBackground(PRIMARY_COLOR);
         headerPanel.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
 
-        JLabel title = new JLabel("🧾 CHI TIẾT HÓA ĐƠN");
+        JLabel title = new JLabel("CHI TIẾT HÓA ĐƠN");
         title.setFont(TITLE_FONT);
         title.setForeground(Color.WHITE);
 

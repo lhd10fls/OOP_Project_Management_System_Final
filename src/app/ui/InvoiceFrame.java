@@ -186,7 +186,7 @@ public class InvoiceFrame extends JFrame {
         filterPanel.add(createFormLabel("Trạng thái:"), gbc);
 
         gbc.gridx = 1; gbc.weightx = 0.3;
-        cbFilterStatus = new JComboBox<>(new String[]{"Tất cả", "ĐANG_PHỤC_VỤ", "CHỜ_THANH_TOÁN", "ĐÃ_THANH_TOÁN", "ĐÃ_HỦY"});
+        cbFilterStatus = new JComboBox<>(new String[]{"Tất cả", "PROCESSING", "PAID", "CANCELLED"});
         cbFilterStatus.setFont(REGULAR_FONT);
         filterPanel.add(cbFilterStatus, gbc);
 

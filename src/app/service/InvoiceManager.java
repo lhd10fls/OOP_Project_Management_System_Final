@@ -83,8 +83,6 @@ public class InvoiceManager {
                 .orElse(null);
     }
 
-    /* ===== BUSINESS ===== */
-
     public void addItem(String invoiceId, InvoiceItem item) {
         Invoice inv = findById(invoiceId);
         if (inv == null) throw new RuntimeException("Không tìm thấy hóa đơn");

@@ -186,7 +186,6 @@ public class LoginFrame extends JFrame {
 
         // Focus on password field (since username is auto-filled)
         SwingUtilities.invokeLater(() -> tfPass.requestFocusInWindow());
-
         return mainPanel;
     }
 

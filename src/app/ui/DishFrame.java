@@ -254,7 +254,6 @@ public class DishFrame extends JFrame {
         buttonPanel.putClientProperty("btnAdd", btnAdd);
         buttonPanel.putClientProperty("btnEdit", btnEdit);
         buttonPanel.putClientProperty("btnDel", btnDel);
-
         return buttonPanel;
     }
 

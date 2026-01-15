@@ -27,7 +27,7 @@ public class AuthService {
 
         try (BufferedReader br = new BufferedReader(new FileReader(f))) {
             String line;
-            br.readLine(); // bỏ header
+            br.readLine();
             while ((line = br.readLine()) != null) {
                 if (line.trim().isEmpty()) continue;
 

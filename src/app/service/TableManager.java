@@ -33,7 +33,9 @@ public class TableManager {
         CsvUtil.writeAll(DataPaths.TABLE_CSV, HEADER, rows);
     }
 
-    public List<TableEntity> getAll() { return Collections.unmodifiableList(tables); }
+    public List<TableEntity> getAll() {
+        return Collections.unmodifiableList(tables);
+    }
 
     public boolean existsId(String id) {
         return tables.stream().anyMatch(t -> t.getId().equalsIgnoreCase(id));

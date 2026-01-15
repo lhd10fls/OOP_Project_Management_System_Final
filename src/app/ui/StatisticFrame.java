@@ -35,12 +35,6 @@ public class StatisticFrame extends JFrame {
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 
-        // Set icon cho frame (nếu có)
-        try {
-            setIconImage(Toolkit.getDefaultToolkit().getImage("src/app/ui/icon.png"));
-        } catch (Exception e) {
-            // Bỏ qua nếu không có icon
-        }
 
         JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
         mainPanel.setBorder(new EmptyBorder(15, 15, 15, 15));
