@@ -166,7 +166,7 @@ public class ChangePasswordDialog extends JDialog {
     private void showErrorDialog(String message) {
         JOptionPane.showMessageDialog(this,
                 message,
-                "⚠️ Lỗi",
+                "Lỗi",
                 JOptionPane.ERROR_MESSAGE);
     }
 
@@ -174,7 +174,7 @@ public class ChangePasswordDialog extends JDialog {
     private void showSuccessDialog(String message) {
         JOptionPane.showMessageDialog(this,
                 message,
-                "✅ Thành công",
+                "Thành công",
                 JOptionPane.INFORMATION_MESSAGE);
     }
 }
