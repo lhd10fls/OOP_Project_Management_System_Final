@@ -107,7 +107,7 @@ public class ChangePasswordDialog extends JDialog {
                         oldPass,
                         newPass
                 );
-                showSuccessDialog("✅ Đổi mật khẩu thành công!");
+                showSuccessDialog("Đổi mật khẩu thành công!");
                 dispose();
             } catch (Exception ex) {
                 showErrorDialog(ex.getMessage());

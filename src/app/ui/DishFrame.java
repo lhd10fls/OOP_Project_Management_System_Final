@@ -141,7 +141,7 @@ public class DishFrame extends JFrame {
         titlePanel.setBackground(PRIMARY_COLOR);
         titlePanel.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
 
-        JLabel title = new JLabel("🍽️ DANH SÁCH MÓN ĂN");
+        JLabel title = new JLabel("DANH SÁCH MÓN ĂN");
         title.setFont(TITLE_FONT);
         title.setForeground(Color.WHITE);
         title.setHorizontalAlignment(SwingConstants.CENTER);
@@ -172,40 +172,68 @@ public class DishFrame extends JFrame {
                 ),
                 BorderFactory.createEmptyBorder(15, 15, 15, 15)
         ));
-        searchPanel.setPreferredSize(new Dimension(300, 0));
+        searchPanel.setPreferredSize(new Dimension(280, 0)); // Giảm chiều rộng
 
-        // Search field
-        JPanel searchFieldPanel = new JPanel(new BorderLayout(10, 0));
+        // Search field - Ô Từ khóa nhỏ hơn
+        JPanel searchFieldPanel = new JPanel(new BorderLayout(5, 0));
         searchFieldPanel.setBackground(Color.WHITE);
 
         JTextField tfSearch = new JTextField();
         tfSearch.setFont(REGULAR_FONT);
+        tfSearch.setPreferredSize(new Dimension(80, 5));
+        tfSearch.setMaximumSize(new Dimension(80, 5));
         tfSearch.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(200, 200, 200)),
-                BorderFactory.createEmptyBorder(8, 10, 8, 10)
+                BorderFactory.createEmptyBorder(6, 8, 6, 8) // Giảm padding
         ));
 
-        JButton btnSearch = createStyledButton("Tìm kiếm", BUTTON_COLOR);
-        btnSearch.setPreferredSize(new Dimension(100, 35));
+        JLabel lblKeyword = new JLabel("Từ khóa:");
+        lblKeyword.setFont(REGULAR_FONT);
+        lblKeyword.setForeground(new Color(44, 62, 80));
 
-        searchFieldPanel.add(new JLabel("Từ khóa:"), BorderLayout.NORTH);
+        searchFieldPanel.add(lblKeyword, BorderLayout.NORTH);
         searchFieldPanel.add(tfSearch, BorderLayout.CENTER);
-        searchFieldPanel.add(Box.createVerticalStrut(5), BorderLayout.SOUTH);
 
-        // Buttons panel
-        JPanel buttonsPanel = new JPanel(new GridLayout(2, 1, 0, 10));
+        // Search button - nhỏ hơn
+        JButton btnSearch = createStyledButton("Tìm kiếm", BUTTON_COLOR);
+        btnSearch.setPreferredSize(new Dimension(120, 32)); // Nhỏ hơn
+        btnSearch.setMaximumSize(new Dimension(120, 32));
+        btnSearch.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+
+        // Buttons panel - SẮP XẾP THEO CHIỀU DỌC
+        JPanel buttonsPanel = new JPanel();
+        buttonsPanel.setLayout(new BoxLayout(buttonsPanel, BoxLayout.Y_AXIS));
         buttonsPanel.setBackground(Color.WHITE);
+        buttonsPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JButton btnAll = createStyledButton("Hiển thị tất cả", SECONDARY_COLOR);
         JButton btnSortName = createStyledButton("Sắp xếp theo tên", SECONDARY_COLOR);
         JButton btnSortPrice = createStyledButton("Sắp xếp theo giá", SECONDARY_COLOR);
 
-        btnAll.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-        btnSortName.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-        btnSortPrice.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+        // Đặt kích thước cố định và hiển thị đầy đủ nội dung
+        Dimension buttonSize = new Dimension(200, 35); // ĐỦ RỘNG ĐỂ HIỂN THỊ
+        btnAll.setPreferredSize(buttonSize);
+        btnAll.setMaximumSize(buttonSize);
+        btnAll.setMinimumSize(buttonSize);
 
+        btnSortName.setPreferredSize(buttonSize);
+        btnSortName.setMaximumSize(buttonSize);
+        btnSortName.setMinimumSize(buttonSize);
+
+        btnSortPrice.setPreferredSize(buttonSize);
+        btnSortPrice.setMaximumSize(buttonSize);
+        btnSortPrice.setMinimumSize(buttonSize);
+
+        // Căn chỉnh sang trái
+        btnAll.setAlignmentX(Component.LEFT_ALIGNMENT);
+        btnSortName.setAlignmentX(Component.LEFT_ALIGNMENT);
+        btnSortPrice.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        // Thêm khoảng cách giữa các button
         buttonsPanel.add(btnAll);
+        buttonsPanel.add(Box.createVerticalStrut(8)); // Khoảng cách
         buttonsPanel.add(btnSortName);
+        buttonsPanel.add(Box.createVerticalStrut(8));
         buttonsPanel.add(btnSortPrice);
 
         // Add components to search panel
@@ -264,7 +292,7 @@ public class DishFrame extends JFrame {
         button.setForeground(Color.WHITE);
         button.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(bgColor.darker(), 1),
-                BorderFactory.createEmptyBorder(10, 20, 10, 20)
+                BorderFactory.createEmptyBorder(8, 15, 8, 15) // Giảm padding cho button nhỏ
         ));
         button.setFocusPainted(false);
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
