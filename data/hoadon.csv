@@ -1,11 +1,13 @@
-id,tableId,createdAt,discount,status,staffId,staffName,items
-HD01,B01,2025-12-20T10:15,0.0,PAID,,Chưa xác định,MA01|Phở bò|2|35000.0;MA03|Coca|1|15000.0
-HD02,B03,2025-12-20T11:30,10.0,PAID,NV01,Hoàng Cửu Bảo,MA02|Bún chả|3|40000.0;MA04|Trà đá|1|5000.0
-HD03,B05,2025-12-20T12:45,0.0,PAID,NV01,Hoàng Cửu Bảo,MA01|Phở bò|1|35000.0
-HD04,B02,2025-12-20T13:20,0.0,CANCELLED,,Chưa xác định,
-HD05,B06,2025-12-21T09:10,5.0,PAID,NV03,Ngô Bá Khá,MA03|Coca|2|15000.0;MA05|Cà phê|1|20000.0
-HD06,B04,2025-12-21T10:00,0.0,PROCESSING,,Chưa xác định,MA02|Bún chả|1|40000.0;MA04|Trà đá|2|5000.0
-HD07,B07,2025-12-21T10:30,0.0,PAID,NV05,Lê Bật Tiến,MA01|Phở bò|2|35000.0
-HD08,B08,2025-12-21T11:45,15.0,PAID,NV07,Lưu Đức Anh,MA05|Cà phê|3|20000.0
-HD09,B09,2025-12-21T12:15,0.0,PAID,NV08,Phạm Ngọc Trung Kiên,MA02|Bún chả|1|40000.0
-HD10,B10,2025-12-21T13:00,0.0,CANCELLED,,Chưa xác định,
+﻿id,tableId,createdAt,discount,status,staffId,staffName,items
+HD001,B01,2026-01-15T16:01:58,20000,PAID,NV01,Hoàng Cửu Bảo,D006|Thăn bò Wagyu nướng|1|185000;D010|Salad Burrata cà chua bi Ý|1|75000;D015|Trà đào cam sả mật ong|2|45000
+HD002,B02,2026-02-03T12:15:20,10000,PAID,NV03,Ngô Bá Khá,D007|Cá hồi Na Uy áp chảo|1|165000;D009|Súp bí đỏ kem tươi kiểu Pháp|1|65000
+HD003,B03,2026-03-18T18:40:10,0,PROCESSING,NV05,Lê Bật Tiến,D008|Mì Ý sốt kem nấm Truffle|2|145000;D015|Trà đào cam sả mật ong|1|45000
+HD004,B04,2026-04-05T19:05:45,30000,PAID,NV07,Lưu Đức Anh,D011|Tôm hùm baby nướng phô mai|1|225000;D013|Bánh Lava chocolate Truffle|1|55000;D014|Panna Cotta dâu tây tươi|1|50000
+HD005,B05,2026-05-21T11:30:00,0,CANCELLED,NV08,Phạm Ngọc Trung Kiên,D009|Súp bí đỏ kem tươi kiểu Pháp|1|65000;D015|Trà đào cam sả mật ong|1|45000
+HD006,B06,2026-06-10T13:50:22,15000,PAID,NV01,Hoàng Cửu Bảo,D012|Vịt quay sốt cam kiểu Âu|1|155000;D014|Panna Cotta dâu tây tươi|1|50000
+HD007,B02,2026-07-02T17:20:40,0,PAID,NV03,Ngô Bá Khá,D006|Thăn bò Wagyu nướng|1|185000;D013|Bánh Lava chocolate Truffle|2|55000
+HD008,B03,2026-08-14T20:10:05,25000,PAID,NV05,Lê Bật Tiến,D011|Tôm hùm baby nướng phô mai|1|225000;D010|Salad Burrata cà chua bi Ý|1|75000
+HD009,B01,2026-09-09T12:00:00,0,PROCESSING,NV07,Lưu Đức Anh,D008|Mì Ý sốt kem nấm Truffle|1|145000;D015|Trà đào cam sả mật ong|2|45000
+HD010,B04,2026-10-22T18:45:30,20000,PAID,NV08,Phạm Ngọc Trung Kiên,D007|Cá hồi Na Uy áp chảo|1|165000;D014|Panna Cotta dâu tây tươi|1|50000
+HD011,B05,2026-11-11T19:30:10,0,PAID,NV01,Hoàng Cửu Bảo,D012|Vịt quay sốt cam kiểu Âu|1|155000;D013|Bánh Lava chocolate Truffle|1|55000;D015|Trà đào cam sả mật ong|1|45000
+HD012,B06,2026-12-24T20:55:55,50000,PAID,NV03,Ngô Bá Khá,D011|Tôm hùm baby nướng phô mai|1|225000;D006|Thăn bò Wagyu nướng|1|185000;D014|Panna Cotta dâu tây tươi|2|50000
