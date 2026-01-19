@@ -66,4 +66,23 @@ public class TableManager {
     public List<TableEntity> filterByStatus(TableStatus st) {
         return tables.stream().filter(t -> t.getStatus() == st).collect(Collectors.toList());
     }
+
+    public boolean exists(String tableId) {
+        return tables.stream()
+                .anyMatch(t -> t.getId().equalsIgnoreCase(tableId));
+    }
+
+    public boolean isAvailable(String tableId) {
+        return tables.stream()
+                .filter(t -> t.getId().equalsIgnoreCase(tableId))
+                .anyMatch(t -> t.getStatus() == TableStatus.EMPTY);
+    }
+
+    public void setOccupied(String tableId) {
+        tables.stream()
+                .filter(t -> t.getId().equalsIgnoreCase(tableId))
+                .findFirst()
+                .ifPresent(t -> t.setStatus(TableStatus.RESERVED));
+        save();
+    }
 }

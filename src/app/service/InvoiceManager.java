@@ -5,7 +5,7 @@ import app.io.DataPaths;
 import app.model.Invoice;
 import app.model.InvoiceItem;
 import app.model.enums.InvoiceStatus;
-import app.model.enums.TableStatus;
+
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -108,7 +108,32 @@ public class InvoiceManager {
         save();
     }
 
-    public Invoice create(int tableId) {
-        return null;
+    // Trong InvoiceManager.java, thay thế phương thức create()
+    public Invoice create(String tableId, double discount) {
+        // Generate invoice ID (e.g., HD001, HD002, ...)
+        String newId = "HD" + String.format("%03d", invoices.size() + 1);
+
+        // Create new invoice
+        Invoice newInvoice = new Invoice(
+                newId,
+                tableId,
+                LocalDateTime.now(),
+                discount,
+                InvoiceStatus.PROCESSING  // Trạng thái mới tạo là PROCESSING
+        );
+
+        invoices.add(newInvoice);
+        save();
+        return newInvoice;
+    }
+
+    // Thêm phương thức để thêm món vào hóa đơn
+    public void addDishToInvoice(String invoiceId, String dishId, String dishName, int quantity, double unitPrice) {
+        Invoice inv = findById(invoiceId);
+        if (inv == null) throw new RuntimeException("Không tìm thấy hóa đơn");
+
+        InvoiceItem item = new InvoiceItem(dishId, dishName, quantity, unitPrice);
+        inv.getItems().add(item);
+        save();
     }
 }

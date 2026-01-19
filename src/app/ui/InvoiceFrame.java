@@ -529,6 +529,71 @@ public class InvoiceFrame extends JFrame {
         updateStatistics(list.size(), totalRevenue, pendingCount, todayRevenue);
     }
 
+    private void openDishSelectionDialog(Invoice invoice) {
+        // Simple dialog to select dish and quantity
+        JDialog dialog = new JDialog(this, "Chọn món cho hóa đơn " + invoice.getId(), true);
+        dialog.setSize(400, 300);
+        dialog.setLocationRelativeTo(this);
+        dialog.setLayout(new BorderLayout(10, 10));
+
+        // Panel chính
+        JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+
+        DefaultListModel<String> dishModel = new DefaultListModel<>();
+        JList<String> dishList = new JList<>(dishModel);
+        JScrollPane scrollPane = new JScrollPane(dishList);
+
+        // Panel chọn số lượng
+        JPanel quantityPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        quantityPanel.add(new JLabel("Số lượng:"));
+
+        JSpinner quantitySpinner = new JSpinner(new SpinnerNumberModel(1, 1, 20, 1));
+        quantityPanel.add(quantitySpinner);
+
+        // Button panel
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        JButton btnAdd = new JButton("Thêm món");
+        JButton btnDone = new JButton("Hoàn tất");
+
+        buttonPanel.add(btnAdd);
+        buttonPanel.add(btnDone);
+
+        // Thêm components
+        mainPanel.add(new JLabel("Chọn món ăn:"), BorderLayout.NORTH);
+        mainPanel.add(scrollPane, BorderLayout.CENTER);
+        mainPanel.add(quantityPanel, BorderLayout.SOUTH);
+
+        dialog.add(mainPanel, BorderLayout.CENTER);
+        dialog.add(buttonPanel, BorderLayout.SOUTH);
+
+        // Event handlers
+        btnAdd.addActionListener(ev -> {
+            String selectedDish = dishList.getSelectedValue();
+            if (selectedDish == null) {
+                JOptionPane.showMessageDialog(dialog, "Vui lòng chọn món ăn!");
+                return;
+            }
+
+            int quantity = (int) quantitySpinner.getValue();
+
+            // Parse dish info (trong thực tế cần lấy từ dishManager)
+            String[] parts = selectedDish.split(" - ");
+            String dishName = parts[0];
+            double price = Double.parseDouble(parts[1].replaceAll("[^0-9]", ""));
+
+            // Thêm vào hóa đơn (giả lập - cần dishId thật)
+            invoiceManager.addDishToInvoice(invoice.getId(), "D001", dishName, quantity, price);
+
+            JOptionPane.showMessageDialog(dialog,
+                    "Đã thêm " + quantity + " " + dishName + " vào hóa đơn!");
+        });
+
+        btnDone.addActionListener(ev -> dialog.dispose());
+
+        dialog.setVisible(true);
+    }
+
     private void updateStatistics(int totalCount, double totalRevenue, int pendingCount, double todayRevenue) {
         JPanel statsPanel = (JPanel) ((JPanel) getContentPane().getComponent(1)).getComponent(2);
 
@@ -613,60 +678,63 @@ public class InvoiceFrame extends JFrame {
         // Create new invoice
         btnTaoHoaDon.addActionListener(e -> {
             try {
-                // Create new invoice dialog
-                JPanel panel = new JPanel(new GridBagLayout());
-                panel.setBackground(Color.WHITE);
-                GridBagConstraints gbc = new GridBagConstraints();
-                gbc.insets = new Insets(10, 10, 10, 10);
-                gbc.fill = GridBagConstraints.HORIZONTAL;
+                // Simple dialog for basic info
+                JPanel panel = new JPanel(new GridLayout(2, 2, 10, 10));
+                panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
-                gbc.gridx = 0; gbc.gridy = 0;
-                panel.add(new JLabel("Số bàn:"), gbc);
-
-                gbc.gridx = 1;
+                panel.add(new JLabel("Số bàn:"));
                 JTextField txtTable = new JTextField(10);
-                panel.add(txtTable, gbc);
+                panel.add(txtTable);
+
+                panel.add(new JLabel("Giảm giá (VNĐ):"));
+                JTextField txtDiscount = new JTextField("0");
+                panel.add(txtDiscount);
 
                 int result = JOptionPane.showConfirmDialog(this, panel,
                         "Tạo hóa đơn mới", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
 
                 if (result == JOptionPane.OK_OPTION) {
                     String tableText = txtTable.getText().trim();
+                    String discountText = txtDiscount.getText().trim();
+
                     if (tableText.isEmpty()) {
                         JOptionPane.showMessageDialog(this,
                                 "Vui lòng nhập số bàn!",
-                                "Lỗi",
-                                JOptionPane.ERROR_MESSAGE);
+                                "Lỗi", JOptionPane.ERROR_MESSAGE);
                         return;
                     }
 
-                    int tableId = Integer.parseInt(tableText);
-                    Invoice newInvoice = invoiceManager.create(tableId);
+                    double discount = 0;
+                    if (!discountText.isEmpty()) {
+                        discount = Double.parseDouble(discountText);
+                    }
+
+                    // Create invoice
+                    String tableId = String.valueOf(Integer.parseInt(tableText));
+                    Invoice newInvoice = invoiceManager.create(tableId, discount);
+
+                    // Now open DishSelectionDialog to add dishes
+                    openDishSelectionDialog(newInvoice);
+
+                    // Reload table
                     loadInvoiceTable();
 
+                    // Show success
                     JOptionPane.showMessageDialog(this,
-                            "Đã tạo hóa đơn mới thành công!\nMã HD: " + newInvoice.getId(),
-                            "Thành công",
-                            JOptionPane.INFORMATION_MESSAGE);
-
-                    // Open detail for new invoice
-                    InvoiceDetailFrame detailFrame = new InvoiceDetailFrame(newInvoice, invoiceManager);
-                    detailFrame.setVisible(true);
+                            "Đã tạo hóa đơn " + newInvoice.getId() + " thành công!",
+                            "Thành công", JOptionPane.INFORMATION_MESSAGE);
                 }
 
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(this,
-                        "Số bàn phải là số nguyên!",
-                        "Lỗi",
-                        JOptionPane.ERROR_MESSAGE);
+                        "Số bàn phải là số nguyên hợp lệ!",
+                        "Lỗi", JOptionPane.ERROR_MESSAGE);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this,
                         "Lỗi: " + ex.getMessage(),
-                        "Lỗi",
-                        JOptionPane.ERROR_MESSAGE);
+                        "Lỗi", JOptionPane.ERROR_MESSAGE);
             }
         });
-
         // Manage dishes
         btnQuanLyMon.addActionListener(e -> {
             // Note: This would open DishFrame in real application
